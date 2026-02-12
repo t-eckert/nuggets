@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+spinner_pid=
+
+spinner() {
+	local chars=(
+		'.'
+		'..'
+		'...'
+		'..'
+	)
+
+	local c
+	while true; do
+		for c in "${chars[@]}"; do
+			printf ' %s \r' "$c"
+			sleep .2
+		done
+	done
+}
+
+cleanup() {
+	if [[ -n $spinner_pid ]]; then
+		kill "$spinner_pid"
+	fi
+	echo "[$$] Finished spinner"
+}
+
+main() {
+	if (($# == 0)); then
+		echo "Usage: spinner <cmd>" >&2
+		return 1
+	fi
+
+	trap cleanup EXIT
+
+	echo "[$$] Starting spinner"
+	spinner &
+	spinner_pid=$!
+
+	"$@"
+}
+
+main "$@"
