@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@logto/sveltekit": "^0.3.7"
+  }
+}
